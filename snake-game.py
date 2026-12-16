@@ -1,5 +1,6 @@
 import pygame
 from sys import exit
+import random
 
 rows = 25
 cols = rows
@@ -12,7 +13,10 @@ window = pygame.display.set_mode((game_width,game_height))
 pygame.display.set_caption("SNAKE") #title of game
 clock = pygame.time.Clock() #needed for frame rate
 
-food = pygame.Rect(100,150,tile_size,tile_size)
+def get_random(limit):
+    return random.randint(0,limit-1)
+
+food = pygame.Rect(get_random(cols),get_random(rows),tile_size,tile_size)
 
 #game loop
 while True:
